@@ -1,0 +1,48 @@
+Ecco un esempio semplice di come fare una richiesta API usando JavaScript integrato in una pagina HTML per estrarre e mostrare l'elenco dei piloti:
+
+```html
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <title>Elenco Piloti</title>
+</head>
+<body>
+    <h1>Elenco Piloti</h1>
+    <ul id="pilots-list"></ul>
+
+    <script>
+        const url = "https://fshub.io/api/v3/airline/3822/pilot";
+        const headers = {
+            "Content-Type": "application/json",
+            "X-Pilot-Token": "kh8f446IY8SHN5ogBP6jUXGma24w50W2yen5UX7qqVpy0aGpoSrilMrL2P9C"
+        };
+
+        fetch(url, { headers })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Errore nella chiamata API: ' + response.status);
+                }
+                return response.json();
+            })
+            .then(data => {
+                const list = document.getElementById("pilots-list");
+                data.forEach(pilot => {
+                    const listItem = document.createElement("li");
+                    listItem.textContent = `Nome: ${pilot.name}, ID: ${pilot.id}`;
+                    list.appendChild(listItem);
+                });
+            })
+            .catch(error => {
+                console.error('Errore:', error);
+                const list = document.getElementById("pilots-list");
+                list.textContent = 'Impossibile caricare l’elenco piloti.';
+            });
+    </script>
+</body>
+</html>
+```
+
+Questo codice crea una semplice pagina che, quando aperta in un browser, esegue la chiamata API e visualizza i nomi e gli ID dei piloti in una lista.
+
+Se hai bisogno di ulteriori dettagli o personalizzazioni fammelo sapere!
